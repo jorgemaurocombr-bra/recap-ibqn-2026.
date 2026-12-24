@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>RECAP 2026 — Ministério de Louvor | IBQN</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800;900&display=swap');
+
+  :root {
+    --turquoise: #26D2D8;
+    --purple: #9B00E8;
+    --purple-deep: #6D00B8;
+    --white: #FFFFFF;
+    --ink: #181326;
+    --muted: #5C5573;
+    --poll-bg: #E6EAF0;
+    --gold: #FFD426;
+    --mint: #16D696;
+    --rose: #FF4B8B;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    min-height: 100%;
+    font-family: 'Nunito', sans-serif;
+    background: #120822;
+    color: var(--ink);
+  }
+
+  .story-frame {
+    position: relative;
+    width: 100%;
+    max-width: 460px;
+    min-height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--turquoise) 0%, var(--turquoise) 58%, var(--purple) 58%, var(--purple) 100%);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* Camada 3D / Parallax da Capa */
+  .hero-3d-layer {
+    position: absolute;
+    inset: 0 0 38% 0;
+    pointer-events: none;
+    z-index: 1;
+    transition: transform 0.18s ease-out;
+    will-change: transform;
+  }
+  .px3d {
+    position: absolute;
+    filter: drop-shadow(0 10px 14px rgba(24, 19, 38, 0.24));
+    animation: float3d var(--dur, 4.4s) ease-in-out infinite;
+    animation-delay: var(--delay, 0s);
+  }
+  @keyframes float3d {
+    0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)) scale(1); }
+    50% { transform: translateY(-10px) rotate(calc(var(--rot, 0deg) + 6deg)) scale(1.05); }
+  }
+
+  /* Topo */
+  .topbar {
+    position: relative;
+    z-index: 10;
+    padding: 14px 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .progress-row {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+  }
+  .progress-bar {
+    height: 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.42);
+    overflow: hidden;
+  }
+  .progress-bar.done, .progress-bar.active {
+    background: var(--white);
+  }
+  .controls-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .pill-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 6px 18px rgba(24, 19, 38, 0.16);
+  }
+  .pill-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    background: var(--purple);
+    color: var(--white);
+  }
+  .pill-control input[type="range"] {
+    width: 58px;
+    accent-color: var(--purple);
+    cursor: pointer;
+  }
+  .open-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    cursor: pointer;
+    background: var(--gold);
+    color: var(--ink);
+    box-shadow: 0 6px 18px rgba(24, 19, 38, 0.18);
+  }
+  .tag-pill {
+    background: rgba(255, 255, 255, 0.96);
+    color: var(--purple-deep);
+    border-radius: 999px;
+    padding: 6px 12px;
+    font-size: 11px;
+    font-weight: 900;
+    box-shadow: 0 6px 18px rgba(24, 19, 38, 0.16);
+  }
+
+  /* Conteúdo */
+  .stage {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 6px 16px 12px;
+  }
+  .screen {
+    display: none;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .screen.active {
+    display: flex;
+    animation: screenIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes screenIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .hero-copy {
+    text-align: center;
+    margin-top: 72px;
+    color: var(--white);
+  }
+  .hero-kicker {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    text-shadow: 0 6px 16px rgba(24, 19, 38, 0.45), 0 2px 6px rgba(24, 19, 38, 0.35);
+  }
+  .hero-main {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 58px;
+    line-height: 0.94;
+    margin: 4px 0 8px;
+    text-shadow: 0 12px 26px rgba(24, 19, 38, 0.55), 0 4px 10px rgba(24, 19, 38, 0.42);
+  }
+  .hero-sub {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 20px;
+    text-shadow: 0 6px 16px rgba(24, 19, 38, 0.45), 0 2px 6px rgba(24, 19, 38, 0.35);
+  }
+
+  .poll-card {
+    background: var(--white);
+    border-radius: 26px;
+    padding: 15px;
+    box-shadow: 0 18px 40px rgba(24, 19, 38, 0.26);
+  }
+  .grid-2x2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .poll-option {
+    border: none;
+    border-radius: 14px;
+    background: var(--poll-bg);
+    color: var(--ink);
+    padding: 13px 14px;
+    text-align: left;
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: transform 0.14s ease, background 0.14s ease;
+  }
+  .poll-option:hover { background: #d6dce6; transform: translateY(-2px); }
+  .poll-option.primary { background: var(--purple); color: var(--white); }
+
+  .screen-heading {
+    text-align: center;
+    color: var(--white);
+  }
+  .screen-heading h2 {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 30px;
+    line-height: 1.04;
+    text-shadow: 0 4px 16px rgba(24, 19, 38, 0.24);
+  }
+  .screen-heading p {
+    font-size: 13px;
+    font-weight: 800;
+    opacity: 0.96;
+    margin-top: 4px;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    margin: 10px 0 6px;
+  }
+  .section-label:first-child { margin-top: 0; }
+
+  .member-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 7px;
+    max-height: 290px;
+    overflow-y: auto;
+  }
+  .member-btn {
+    border: none;
+    border-radius: 12px;
+    background: var(--poll-bg);
+    color: var(--ink);
+    padding: 9px 10px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+  }
+  .member-btn.selected { background: var(--purple); color: var(--white); }
+  .member-btn .m-name { display: block; font-size: 14px; font-weight: 900; }
+  .member-btn .m-role { display: block; font-size: 11px; opacity: 0.8; font-weight: 700; }
+
+  .stat-hero {
+    text-align: center;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 54px;
+    line-height: 1;
+    color: var(--purple);
+  }
+  .stat-caption {
+    text-align: center;
+    font-size: 13px;
+    font-weight: 900;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  .badge-pill {
+    display: inline-block;
+    margin: 10px auto 0;
+    background: rgba(155, 0, 232, 0.12);
+    color: var(--purple-deep);
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  .bar-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .bar-track {
+    height: 11px;
+    border-radius: 999px;
+    background: var(--poll-bg);
+    overflow: hidden;
+    margin-bottom: 10px;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--purple);
+    transition: width 0.5s ease;
+  }
+  .bar-fill.avg { background: var(--turquoise); }
+
+  /* Destaque 3D Orbital na Tela 4 */
+  .orbital-wrap {
+    position: relative;
+    width: 238px;
+    height: 238px;
+    margin: 4px auto;
+    display: grid;
+    place-items: center;
+    perspective: 900px;
+    touch-action: none;
+  }
+  .orbit-ring {
+    position: absolute;
+    inset: 8px;
+    border-radius: 999px;
+    border: 3px dashed rgba(255, 255, 255, 0.85);
+    animation: spinOrbit 14s linear infinite;
+  }
+  @keyframes spinOrbit {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  .orbit-sat {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: var(--white);
+    box-shadow: 0 8px 18px rgba(24, 19, 38, 0.25);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    animation: floatSat 3.2s ease-in-out infinite;
+  }
+  .orbit-sat.s1 { top: 0; left: 50%; transform: translateX(-50%); }
+  .orbit-sat.s2 { bottom: 12px; left: 10px; animation-delay: 0.7s; }
+  .orbit-sat.s3 { bottom: 12px; right: 10px; animation-delay: 1.4s; }
+  @keyframes floatSat {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-6px) scale(1.1); }
+  }
+  .song-showcase {
+    position: relative;
+    z-index: 2;
+    width: 192px;
+    height: 192px;
+    border-radius: 999px;
+    background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #F4F6FA 100%);
+    box-shadow: 0 18px 40px rgba(24, 19, 38, 0.32), inset 0 -8px 16px rgba(155, 0, 232, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    transition: transform 0.16s ease-out;
+    transform-style: preserve-3d;
+  }
+  .song-showcase .s-kicker {
+    font-size: 10px;
+    font-weight: 900;
+    color: var(--purple);
+    letter-spacing: 1px;
+  }
+  .song-showcase .s-title {
+    font-family: 'Fredoka', sans-serif;
+    font-size: 22px;
+    line-height: 1.05;
+    color: var(--ink);
+    margin: 5px 0;
+  }
+  .song-showcase .s-count {
+    background: var(--purple);
+    color: var(--white);
+    border-radius: 999px;
+    padding: 3px 12px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+  .eq-bars {
+    display: flex;
+    gap: 3px;
+    margin-top: 7px;
+    height: 14px;
+    align-items: flex-end;
+  }
+  .eq-bars i {
+    display: block;
+    width: 4px;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--turquoise);
+    animation: eqPulse 0.9s ease-in-out infinite;
+  }
+  .eq-bars i:nth-child(2) { animation-delay: 0.15s; background: var(--purple); }
+  .eq-bars i:nth-child(3) { animation-delay: 0.3s; background: var(--rose); }
+  .eq-bars i:nth-child(4) { animation-delay: 0.45s; background: var(--gold); }
+  @keyframes eqPulse {
+    0%, 100% { height: 4px; }
+    50% { height: 14px; }
+  }
+
+  .chip-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    justify-content: center;
+  }
+  .chip {
+    background: var(--poll-bg);
+    color: var(--ink);
+    border-radius: 999px;
+    padding: 5px 11px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .top10-scroll {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 350px;
+    overflow-y: auto;
+  }
+  .top10-row {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 10px;
+    background: var(--poll-bg);
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 900;
+  }
+  .top10-pos {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+    background: var(--purple);
+    color: var(--white);
+    display: grid;
+    place-items: center;
+    font-size: 12px;
+  }
+
+  .lineup-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .lineup-card {
+    background: #F6F7FA;
+    border-radius: 14px;
+    padding: 9px 6px;
+    text-align: center;
+  }
+  .lineup-card strong { display: block; font-size: 12px; font-weight: 900; }
+  .lineup-card span { font-size: 10px; color: var(--muted); font-weight: 800; }
+
+  .month-picker {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 5px;
+    margin-bottom: 10px;
+  }
+  .month-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 7px 4px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 11px;
+    font-weight: 900;
+    background: var(--poll-bg);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .month-btn.active { background: var(--purple); color: var(--white); }
+
+  .month-bars {
+    height: 148px;
+    display: flex;
+    align-items: flex-end;
+    gap: 5px;
+    padding: 12px 6px 4px;
+    background: #F6F7FA;
+    border-radius: 16px;
+  }
+  .m-col {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  .m-val { font-size: 10px; font-weight: 900; margin-bottom: 2px; }
+  .m-bar {
+    width: 100%;
+    border-radius: 6px 6px 2px 2px;
+    background: var(--turquoise);
+  }
+  .m-bar.peak { background: var(--purple); }
+  .m-lbl { font-size: 9px; font-weight: 800; color: var(--muted); margin-top: 3px; }
+
+  .mini-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .mini-box {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 10px 8px;
+    text-align: center;
+    box-shadow: 0 10px 24px rgba(24, 19, 38, 0.14);
+  }
+  .mini-box span { display: block; font-size: 10px; font-weight: 900; color: var(--muted); }
+  .mini-box strong { font-family: 'Fredoka', sans-serif; font-size: 20px; }
+
+  /* Navegação inferior */
+  .bottom-nav {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 6px 16px 18px;
+  }
+  .nav-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 10px 16px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 900;
+    cursor: pointer;
+    background: var(--white);
+    color: var(--ink);
+    box-shadow: 0 8px 20px rgba(24, 19, 38, 0.22);
+  }
+  .nav-btn.next { background: var(--purple); color: var(--white); }
+  .nav-step {
+    background: rgba(255, 255, 255, 0.94);
+    border-radius: 999px;
+    padding: 7px 13px;
+    font-size: 12px;
+    font-weight: 900;
+  }
+
+  /* Toast de feedback */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 84px;
+    transform: translateX(-50%) translateY(16px);
+    background: rgba(24, 19, 38, 0.94);
+    color: var(--white);
+    padding: 9px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 120;
+    white-space: nowrap;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Modal Card 9:16 */
+  .modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(18, 8, 34, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 100;
+  }
+  .modal.open { display: flex; }
+  .modal-panel {
+    width: 100%;
+    max-width: 390px;
+    background: var(--white);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  }
+  #cardCanvas {
+    width: 100%;
+    max-width: 215px;
+    aspect-ratio: 9 / 16;
+    display: block;
+    margin: 10px auto;
+    border-radius: 16px;
+    background: var(--purple);
+  }
+
+  /* Centralização do quadro Top 3 por mês */
+  .screen[data-screen="5"] {
+    justify-content: center;
+  }
+  .screen[data-screen="5"] .poll-card {
+    margin: 0 auto;
+    width: 100%;
+    max-width: 400px;
+    animation: cardPop 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Animações de botões, telas e gráficos após cliques */
+  .poll-option, .member-btn, .month-btn, .nav-btn, .open-btn, .pill-btn {
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.16s ease, box-shadow 0.16s ease;
+  }
+  .poll-option:active, .member-btn:active, .month-btn:active, .nav-btn:active, .open-btn:active, .pill-btn:active {
+    transform: scale(0.94);
+  }
+  .btn-clicked {
+    animation: btnPulse 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes btnPulse {
+    0% { transform: scale(1); }
+    45% { transform: scale(0.93); box-shadow: 0 0 0 8px rgba(155, 0, 232, 0.22); }
+    100% { transform: scale(1); }
+  }
+  @keyframes cardPop {
+    from { opacity: 0; transform: translateY(18px) scale(0.96); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes barGrow {
+    from { transform: scaleY(0.08); opacity: 0.4; }
+    to { transform: scaleY(1); opacity: 1; }
+  }
+  .m-bar.anim-grow {
+    transform-origin: bottom;
+    animation: barGrow 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .bar-fill.anim-fill {
+    transform-origin: left;
+    animation: fillSlide 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes fillSlide {
+    from { transform: scaleX(0); opacity: 0.5; }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+  .top10-row.anim-row {
+    animation: rowIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes rowIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+</style>
+</head>
+<body>
+
+<div class="story-frame" id="storyFrame">
+  <!-- 12 Elementos Musicais 3D na Capa com Parallax -->
+  <div class="hero-3d-layer" id="hero3dLayer" aria-hidden="true">
+    <svg class="px3d" style="top:12px; left:12px; width:48px; --dur:4.1s; --rot:-8deg;" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="#FF4B8B"/>
+      <path d="M10 17V7l8-2v10" stroke="#FFF" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <circle cx="8" cy="17" r="3" fill="#FFD426"/>
+      <circle cx="16" cy="15" r="3" fill="#FFD426"/>
+    </svg>
+    <svg class="px3d" style="top:10px; right:16px; width:44px; --dur:4.8s; --delay:0.4s; --rot:10deg;" viewBox="0 0 24 24">
+      <rect x="9" y="2" width="6" height="10" rx="3" fill="#FFF"/>
+      <path d="M6 10a6 6 0 0 0 12 0" stroke="#181326" stroke-width="2.2" fill="none"/>
+      <path d="M12 16v5M8 21h8" stroke="#FFD426" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>
+    <svg class="px3d" style="top:64px; left:5%; width:38px; --dur:3.9s; --delay:0.9s;" viewBox="0 0 24 24">
+      <rect x="3" y="6" width="18" height="12" rx="3" fill="#181326"/>
+      <rect x="5" y="8" width="14" height="8" rx="1" fill="#FFF"/>
+      <rect x="8" y="8" width="2" height="5" fill="#181326"/>
+      <rect x="14" y="8" width="2" height="5" fill="#181326"/>
+    </svg>
+    <svg class="px3d" style="top:62px; right:6%; width:42px; --dur:5.1s; --delay:0.2s; --rot:-12deg;" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" fill="#FFD426"/>
+      <path d="M11 17V6l6 2v3l-6-2" fill="#9B00E8"/>
+      <circle cx="9.5" cy="17" r="2.8" fill="#181326"/>
+    </svg>
+    <svg class="px3d" style="top:118px; left:14px; width:36px; --dur:4.3s; --delay:1.1s;" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="15" rx="7" ry="5" fill="#16D696"/>
+      <rect x="10" y="4" width="4" height="7" rx="2" fill="#FFF"/>
+    </svg>
+    <svg class="px3d" style="top:116px; right:14px; width:38px; --dur:4.6s; --delay:0.6s;" viewBox="0 0 24 24">
+      <polygon points="12,2 15,9 22,9 16,14 18,21 12,17 6,21 8,14 2,9 9,9" fill="#FFF"/>
+    </svg>
+    <svg class="px3d" style="top:174px; left:6%; width:40px; --dur:5.3s; --delay:1.3s;" viewBox="0 0 24 24">
+      <path d="M4 17L17 4l3 3L7 20H4v-3z" fill="#FF9A1F"/>
+      <circle cx="18" cy="6" r="2" fill="#FFF"/>
+    </svg>
+    <svg class="px3d" style="top:172px; right:8%; width:40px; --dur:4.0s; --delay:0.3s;" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="#6D00B8" stroke="#FFF" stroke-width="2"/>
+      <circle cx="12" cy="12" r="3" fill="#26D2D8"/>
+    </svg>
+    <svg class="px3d" style="top:224px; left:16px; width:34px; --dur:4.7s; --delay:0.8s;" viewBox="0 0 24 24">
+      <path d="M12 3v14" stroke="#FFD426" stroke-width="3" stroke-linecap="round"/>
+      <path d="M12 3c4 0 6 2 6 5" stroke="#FF4B8B" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="9" cy="18" r="3.5" fill="#FFF"/>
+    </svg>
+    <svg class="px3d" style="top:222px; right:16px; width:34px; --dur:3.8s; --delay:1.2s;" viewBox="0 0 24 24">
+      <rect x="4" y="9" width="4" height="10" rx="2" fill="#16D696"/>
+      <rect x="10" y="5" width="4" height="14" rx="2" fill="#FFD426"/>
+      <rect x="16" y="11" width="4" height="8" rx="2" fill="#FF4B8B"/>
+    </svg>
+    <svg class="px3d" style="top:268px; left:8%; width:32px; --dur:4.9s; --delay:0.5s;" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="6" fill="#FF4B8B"/>
+      <circle cx="12" cy="12" r="2.5" fill="#FFF"/>
+    </svg>
+    <svg class="px3d" style="top:266px; right:9%; width:32px; --dur:4.2s; --delay:1.0s;" viewBox="0 0 24 24">
+      <polygon points="12,3 21,19 3,19" fill="#FFD426"/>
+    </svg>
+  </div>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="progress-row" id="progressRow"></div>
+    <div class="controls-row">
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="open-btn" id="openBtn" type="button">Abrir</button>
+        <div class="tag-pill">IBQN • 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 8 Telas -->
+  <main class="stage">
+    <!-- 1: Capa -->
+    <section class="screen active" data-screen="0">
+      <div class="hero-copy">
+        <div class="hero-kicker">seu ano no</div>
+        <div class="hero-main">LOUVOR</div>
+        <div class="hero-sub">reflexão • escala • repertório</div>
+      </div>
+      <div class="poll-card">
+        <div class="grid-2x2">
+          <button class="poll-option primary" data-jump="1" type="button"><span>Integrantes</span><span>16</span></button>
+          <button class="poll-option" data-jump="4" type="button"><span>Top 10</span><span>2026</span></button>
+          <button class="poll-option" data-jump="5" type="button"><span>Top 3 / Mês</span><span>12M</span></button>
+          <button class="poll-option" data-jump="6" type="button"><span>Card 9:16</span><span>PNG</span></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2: Seleção -->
+    <section class="screen" data-screen="1">
+      <div class="screen-heading">
+        <h2>Quem é você na escala?</h2>
+        <p>IBQN • 52 domingos • 16 integrantes</p>
+      </div>
+      <div class="poll-card" style="flex:1; overflow-y:auto;">
+        <div class="section-label">Vocal (11)</div>
+        <div class="member-grid" id="vocalGrid"></div>
+        <div class="section-label">Instrumental (6)</div>
+        <div class="member-grid" id="instGrid"></div>
+      </div>
+    </section>
+
+    <!-- 3: Escalas vs Média -->
+    <section class="screen" data-screen="2">
+      <div class="screen-heading">
+        <h2 id="s3Title">Seu 2026</h2>
+        <p>Escalas programadas e comparação com a média</p>
+      </div>
+      <div class="poll-card" style="text-align:center;">
+        <div class="stat-hero" id="s3Total">0</div>
+        <div class="stat-caption">escalas programadas em 2026</div>
+        <div class="badge-pill" id="s3Badge">CONSTÂNCIA</div>
+      </div>
+      <div class="poll-card">
+        <div class="bar-meta"><span>Você</span><span id="s3MeLabel">0 escalas</span></div>
+        <div class="bar-track"><div class="bar-fill" id="s3BarMe" style="width:0%"></div></div>
+        <div class="bar-meta"><span>Média da equipe</span><span>28,0 escalas</span></div>
+        <div class="bar-track"><div class="bar-fill avg" id="s3BarAvg" style="width:0%"></div></div>
+        <p id="s3Note" style="font-size:12px; font-weight:800; color:var(--purple-deep); text-align:center;"></p>
+      </div>
+    </section>
+
+    <!-- 4: Música de marca 3D Orbital -->
+    <section class="screen" data-screen="3">
+      <div class="screen-heading">
+        <h2>Sua música de marca</h2>
+        <p>Destaque individual</p>
+      </div>
+      <div class="orbital-wrap" id="orbitalWrap">
+        <div class="orbit-ring"></div>
+        <div class="orbit-sat s1">🎵</div>
+        <div class="orbit-sat s2">✨</div>
+        <div class="orbit-sat s3">🎶</div>
+        <div class="song-showcase" id="songShowcase">
+          <div class="s-kicker">DESTAQUE 2026</div>
+          <div class="s-title" id="s4SongTitle">—</div>
+          <div class="s-count" id="s4SongCount">0x</div>
+          <div class="eq-bars"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="poll-card">
+        <div class="section-label" style="text-align:center;">Outras canções da sua escala</div>
+        <div class="chip-wrap" id="s4Others"></div>
+      </div>
+    </section>
+
+    <!-- 5: Top 10 -->
+    <section class="screen" data-screen="4">
+      <div class="screen-heading">
+        <h2>Top 10 músicas</h2>
+        <p>Base consolidada das planilhas 2026</p>
+      </div>
+      <div class="poll-card">
+        <div class="top10-scroll" id="top10List"></div>
+      </div>
+    </section>
+
+<!-- 7: 3 músicas mais tocadas por mês -->
+    <section class="screen" data-screen="5">
+      <div class="screen-heading">
+        <h2>Top 3 por mês</h2>
+        <p id="s7MonthSub">Janeiro</p>
+      </div>
+      <div class="poll-card">
+        <div class="month-picker" id="monthPicker"></div>
+        <div class="top10-scroll" id="monthTop3List" style="max-height:240px;"></div>
+      </div>
+    </section>
+
+    <!-- 8: Picos, reflexão e Card 9:16 -->
+    <section class="screen" data-screen="6">
+      <div class="screen-heading">
+        <h2 id="s8Title">Reflexão 2026</h2>
+        <p id="s8Sub">Frequência mensal e Card 9:16</p>
+      </div>
+      <div class="poll-card">
+        <div class="month-bars" id="monthBars"></div>
+      </div>
+      <div class="mini-grid">
+        <div class="mini-box"><span>Meses ativos</span><strong id="s8Active">0/12</strong></div>
+        <div class="mini-box"><span>Média/mês</span><strong id="s8AvgM">0,0</strong></div>
+        <div class="mini-box"><span>Sequência</span><strong id="s8Streak">0m</strong></div>
+      </div>
+      <div class="poll-card" style="text-align:center;">
+        <button class="poll-option primary" id="openCardBtn" type="button" style="justify-content:center;">
+          <span>GERAR CARD 9:16 COM FOTO</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Navegação -->
+  <nav class="bottom-nav">
+    <button class="nav-btn" id="prevBtn" type="button">← Voltar</button>
+    <div class="nav-step" id="stepIndicator">1 / 8</div>
+    <button class="nav-btn next" id="nextBtn" type="button">Avançar →</button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Modal Card 9:16 -->
+<div class="modal" id="cardModal">
+  <div class="modal-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+      <strong>Card 9:16</strong>
+      <button class="pill-btn" id="closeCardBtn" type="button">Fechar</button>
+    </div>
+    <canvas id="cardCanvas" width="1080" height="1920" style="cursor:grab; touch-action:none;"></canvas>
+    <p style="text-align:center; font-size:11px; font-weight:800; color:var(--muted); margin:-4px 0 8px;">Arraste a foto no card para ajustar a posição</p>
+    <div class="grid-2x2" style="margin-bottom:8px;">
+      <label class="poll-option" style="cursor:pointer; justify-content:center;">
+        <span>Foto +</span>
+        <input type="file" id="photoFile" accept="image/*" style="display:none;" />
+      </label>
+      <button class="poll-option primary" id="downloadPngBtn" type="button" style="justify-content:center;">
+        <span>Baixar PNG</span>
+      </button>
+    </div>
+    <div class="pill-control" style="justify-content:space-between; border-radius:12px; width:100%; margin-bottom:6px;">
+      <span>Zoom</span>
+      <input type="range" id="photoZoom" min="1" max="3" step="0.05" value="1" style="width:68%;" />
+      <button class="pill-btn" id="resetPhotoBtn" type="button" style="padding:4px 8px; font-size:10px;">Centralizar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  "use strict";
+
+  const MONTHS = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  const MONTH_NAMES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  const TOTAL_ESCALAS = 448;
+  const TEAM_AVG = TOTAL_ESCALAS / 16;
+
+  const MEMBERS = [{"name": "Carlos", "group": "Instrumental", "role": "Guitarra, Vocal (9x)", "total": 51, "ceias": 18, "peak": "Março (5)", "partner": "Luis (51)", "monthly": [5, 4, 5, 5, 5, 5, 5, 4, 5, 4, 4, 0], "topSong": "Bondade de Deus", "count": 6, "others": ["Tu És + Águas Purificadoras", "Santo Pra Sempre", "Eu Me Rendo"], "noteDez": "Sem escalas em Dez/26 (confirmado)"}, {"name": "Luis", "group": "Instrumental", "role": "Sax", "total": 51, "ceias": 8, "peak": "Março (5)", "partner": "Carlos (51)", "monthly": [4, 4, 5, 4, 4, 4, 4, 4, 4, 4, 4, 3], "topSong": "Tu És + Águas Purificadoras", "count": 6, "others": ["Santo Pra Sempre", "Bondade de Deus", "Lugar Seguro"]}, {"name": "Alberto", "group": "Instrumental", "role": "Baixo", "total": 50, "ceias": 18, "peak": "Março (5)", "partner": "Carlos (50)", "monthly": [4, 4, 5, 4, 4, 4, 4, 4, 3, 4, 4, 3], "topSong": "Bondade de Deus", "count": 6, "others": ["Eu Me Rendo", "Escape", "Graças Dou"]}, {"name": "Jorge Mauro", "group": "Instrumental", "role": "Bateria, Teclado", "total": 49, "ceias": 8, "peak": "Março (5)", "partner": "Alberto (49)", "monthly": [4, 4, 5, 4, 4, 4, 4, 4, 2, 4, 4, 3], "topSong": "Santo Pra Sempre", "count": 6, "others": ["Bondade de Deus", "Tu És + Águas Purificadoras", "O Que Sua Glória Fez Comigo"]}, {"name": "Júlio Cesar", "group": "Instrumental", "role": "Bateria", "total": 38, "ceias": 5, "peak": "Março (5)", "partner": "Alberto (38)", "monthly": [3, 3, 5, 3, 3, 3, 3, 3, 1, 3, 3, 1], "topSong": "Eu Me Rendo", "count": 5, "others": ["Escape", "Graças Dou", "Jeová Jireh"]}, {"name": "Vilma", "group": "Vocal", "role": "Vocal", "total": 29, "ceias": 5, "peak": "Abril (4)", "partner": "Carlos (29)", "monthly": [2, 2, 3, 4, 2, 2, 2, 2, 2, 2, 2, 1], "topSong": "Lugar Seguro", "count": 5, "others": ["Bondade de Deus", "Santo Pra Sempre", "Quem É Esse"]}, {"name": "Raquel", "group": "Vocal", "role": "Vocal", "total": 25, "ceias": 3, "peak": "Março (4)", "partner": "Alberto (25)", "monthly": [2, 2, 4, 2, 2, 2, 2, 2, 2, 2, 1, 1], "topSong": "Tu És + Águas Purificadoras", "count": 4, "others": ["Graças Dou", "Bendito Serei", "Ousado Amor"]}, {"name": "Júlia", "group": "Vocal", "role": "Vocal", "total": 24, "ceias": 4, "peak": "Abril (3)", "partner": "Carlos (24)", "monthly": [2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 1], "topSong": "O Que Sua Glória Fez Comigo", "count": 4, "others": ["Santo Pra Sempre", "Eu Me Rendo", "A Ele a Glória"]}, {"name": "Naldo", "group": "Vocal", "role": "Vocal", "total": 23, "ceias": 4, "peak": "Fevereiro (3)", "partner": "Jorge Mauro (23)", "monthly": [2, 3, 2, 2, 2, 2, 2, 2, 0, 2, 2, 2], "topSong": "Eu Te Louvarei Meu Bom Jesus", "count": 4, "others": ["Escape", "Jeová Jireh", "Estamos de Pé"]}, {"name": "Ana Clara", "group": "Vocal", "role": "Vocal", "total": 21, "ceias": 4, "peak": "Setembro (4)", "partner": "Carlos (21)", "monthly": [1, 1, 2, 2, 2, 2, 2, 2, 4, 2, 0, 0], "topSong": "Tu És + Águas Purificadoras", "count": 4, "others": ["Bondade de Deus", "Lugar Seguro", "Quem É Esse"]}, {"name": "Daniel", "group": "Vocal", "role": "Vocal", "total": 20, "ceias": 6, "peak": "Julho (3)", "partner": "Jorge Mauro (20)", "monthly": [1, 1, 2, 2, 1, 2, 3, 2, 1, 2, 2, 2], "topSong": "Graças Dou", "count": 3, "others": ["Vem Me Buscar", "Gratidão", "Bondade de Deus"]}, {"name": "Sara", "group": "Vocal", "role": "Vocal", "total": 18, "ceias": 4, "peak": "Fevereiro (2)", "partner": "Jorge Mauro (18)", "monthly": [1, 2, 2, 1, 2, 2, 1, 2, 1, 1, 2, 3], "topSong": "Santo Pra Sempre", "count": 3, "others": ["A Ele a Glória", "Bendito Serei", "Ousado Amor"]}, {"name": "Ana Carolina", "group": "Vocal", "role": "Vocal", "total": 17, "ceias": 3, "peak": "Fevereiro (2)", "partner": "Jorge Mauro (17)", "monthly": [1, 2, 2, 1, 1, 2, 2, 2, 0, 1, 2, 3], "topSong": "Tu És + Águas Purificadoras", "count": 3, "others": ["Lugar Seguro", "Eu Me Rendo", "Gratidão"]}, {"name": "Gisele", "group": "Vocal", "role": "Vocal", "total": 15, "ceias": 4, "peak": "Maio (3)", "partner": "Alberto (15)", "monthly": [1, 1, 1, 1, 3, 1, 2, 1, 0, 2, 1, 2], "topSong": "Jeová Jireh", "count": 3, "others": ["Santo Pra Sempre", "Escape", "Quem É Esse"]}, {"name": "Cláudio", "group": "Instrumental", "role": "Bateria", "total": 11, "ceias": 3, "peak": "Abril (2)", "partner": "Carlos (11)", "monthly": [1, 0, 1, 2, 1, 1, 1, 1, 1, 0, 1, 2], "topSong": "Estamos de Pé", "count": 2, "others": ["Bondade de Deus", "Eu Me Rendo", "Graças Dou"]}, {"name": "Adriana", "group": "Vocal", "role": "Vocal", "total": 6, "ceias": 2, "peak": "Julho (2)", "partner": "Alberto (6)", "monthly": [0, 0, 1, 0, 1, 0, 2, 1, 0, 1, 0, 0], "topSong": "Lugar Seguro", "count": 2, "others": ["Vem Me Buscar", "Bendito Serei", "Santo Pra Sempre"]}];
+
+  const TOP_10 = [{"title": "Tu És + Águas Purificadoras", "count": 14}, {"title": "Santo Pra Sempre", "count": 12}, {"title": "Escape", "count": 11}, {"title": "Eu Me Rendo", "count": 11}, {"title": "Graças Dou", "count": 10}, {"title": "Lugar Seguro", "count": 10}, {"title": "Ora Vem (Maranata)", "count": 10}, {"title": "Bondade de Deus", "count": 9}, {"title": "Jeová Jireh", "count": 9}, {"title": "Vem Me Buscar", "count": 9}];
+
+  const TOP_3_BY_MONTH = [
+    [["Nada Além Do Sangue", 2], ["Bendito Serei", 2], ["Eu Te Louvarei Meu Bom Jesus", 2]],
+    [["Filho Do Deus Vivo", 2], ["Jeová Jireh", 2], ["Escape", 2]],
+    [["Jesus, o Plano Perfeito", 2], ["Eu Me Rendo", 2], ["Rendido Estou", 2]],
+    [["Nada Além Do Sangue", 2], ["Te Agradeço Deus", 2], ["Escape", 2]],
+    [["Há Uma Unção", 2], ["Além do Véu", 2], ["Bendito Serei", 2]],
+    [["Em Nome De Jesus", 3], ["Lugar Seguro", 3], ["Ora Vem (Maranata)", 2]],
+    [["O Que Sua Glória Fez Comigo", 3], ["Pai Nosso", 2], ["Nunca Pare de Lutar", 2]],
+    [["Jeová Jireh", 2], ["Tu És Bom", 2], ["Me Derramar", 2]],
+    [["Jesus, o Plano Perfeito", 2], ["Preciso de Ti", 2], ["Digno é o Senhor", 2]],
+    [["Ousado Amor", 2], ["Te Agradeço Deus", 2], ["Nada Temerei", 2]],
+    [["Gratidão", 9], ["Há Uma Unção", 2], ["Jeová Jireh", 2]],
+    [["Alto Preço", 2], ["Ao Único", 2], ["Consagração", 2]]
+  ];
+
+  let currentScreen = 0;
+  let selected = MEMBERS[0];
+  let selectedMonth = 0;
+  let photoImg = null;
+  let photoOffsetX = 0;
+  let photoOffsetY = 0;
+  let isDraggingPhoto = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+  let toastTimer = null;
+
+  function showToast(msg) {
+    const t = document.getElementById("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+  }
+
+  function badgeFor(total) {
+    if (total >= 35) return "PRESENÇA MARCANTE";
+    if (total >= 18) return "ACIMA DA MÉDIA";
+    if (total >= 8) return "CONSTÂNCIA";
+    return "MINISTÉRIO 2026";
+  }
+
+  function streakFor(arr) {
+    let best = 0, cur = 0;
+    arr.forEach(v => { cur = v > 0 ? cur + 1 : 0; if (cur > best) best = cur; });
+    return best;
+  }
+
+  function renderMembers() {
+    const vocal = document.getElementById("vocalGrid");
+    const inst = document.getElementById("instGrid");
+    vocal.innerHTML = "";
+    inst.innerHTML = "";
+    MEMBERS.forEach(m => {
+      const makeBtn = () => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "member-btn" + (m.name === selected.name ? " selected" : "");
+        b.innerHTML = `<span class="m-name">${m.name}</span><span class="m-role">${m.role}</span>`;
+        b.addEventListener("click", () => {
+          selected = m;
+          renderMembers();
+          renderMemberScreens();
+          goTo(2);
+        });
+        return b;
+      };
+      if (m.name === "Carlos") { vocal.appendChild(makeBtn()); inst.appendChild(makeBtn()); }
+      else if (m.group === "Vocal") vocal.appendChild(makeBtn());
+      else inst.appendChild(makeBtn());
+    });
+  }
+
+  function renderTop10() {
+    document.getElementById("top10List").innerHTML = TOP_10.map((s, i) => `
+      <div class="top10-row anim-row" style="animation-delay:${i * 65}ms;">
+        <div class="top10-pos">${i + 1}</div>
+        <span>${s.title}</span>
+        <strong>${s.count}x</strong>
+      </div>
+    `).join("");
+  }
+
+  function renderMonthTop3() {
+    const picker = document.getElementById("monthPicker");
+    picker.innerHTML = MONTHS.map((m, i) =>
+      `<button type="button" class="month-btn ${i === selectedMonth ? "active" : ""}" data-m="${i}">${m}</button>`
+    ).join("");
+    picker.querySelectorAll(".month-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedMonth = Number(btn.dataset.m);
+        renderMonthTop3();
+      });
+    });
+    document.getElementById("s7MonthSub").textContent = `${MONTH_NAMES[selectedMonth]}`;
+    const list = TOP_3_BY_MONTH[selectedMonth];
+    document.getElementById("monthTop3List").innerHTML = list.map(([title, count], i) => `
+      <div class="top10-row anim-row" style="animation-delay:${i * 65}ms;">
+        <div class="top10-pos">${i + 1}</div>
+        <span>${title}</span>
+        <strong>${count}x</strong>
+      </div>
+    `).join("");
+  }
+
+  function renderMemberScreens() {
+    const m = selected;
+    const active = m.monthly.filter(v => v > 0).length;
+    const maxRef = Math.max(m.total, TEAM_AVG, 1);
+
+    document.getElementById("s3Title").textContent = m.name;
+    document.getElementById("s3Total").textContent = m.total;
+    document.getElementById("s3Badge").textContent = badgeFor(m.total);
+    document.getElementById("s3MeLabel").textContent = `${m.total} escalas`;
+    document.getElementById("s3BarMe").style.width = `${Math.round((m.total / maxRef) * 100)}%`;
+    document.getElementById("s3BarAvg").style.width = `${Math.round((TEAM_AVG / maxRef) * 100)}%`;
+    const diff = m.total - TEAM_AVG;
+    const dezObs = "";
+    document.getElementById("s3Note").textContent = (diff >= 0
+      ? `${diff.toFixed(1).replace(".", ",")} escalas acima da média (base nominal externa)`
+      : `Participação em ${active} meses (base nominal externa)`) + dezObs;
+
+    document.getElementById("s4SongTitle").textContent = m.topSong;
+    document.getElementById("s4SongCount").textContent = `${m.count}x`;
+    document.getElementById("s4Others").innerHTML = m.others.map(o => `<span class="chip">${o}</span>`).join("");
+
+    const topIdx = m.monthly.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v).slice(0, 3).filter(x => x.v > 0).map(x => x.i);
+    const maxM = Math.max(...m.monthly, 1);
+    document.getElementById("monthBars").innerHTML = m.monthly.map((v, i) => `
+      <div class="m-col">
+        <div class="m-val">${v}</div>
+        <div class="m-bar anim-grow ${topIdx.includes(i) && v > 0 ? "peak" : ""}" style="height:${v === 0 ? 4 : Math.round((v / maxM) * 108)}px; animation-delay:${i * 40}ms;"></div>
+        <div class="m-lbl">${MONTHS[i]}</div>
+      </div>
+    `).join("");
+
+    document.getElementById("s8Title").textContent = `Reflexão • ${m.name}`;
+    document.getElementById("s8Sub").textContent = `${m.role} • ${m.total} escalas • ${badgeFor(m.total)}`;
+    document.getElementById("s8Active").textContent = `${active}/12`;
+    document.getElementById("s8AvgM").textContent = (m.total / 12).toFixed(1).replace(".", ",");
+    document.getElementById("s8Streak").textContent = `${streakFor(m.monthly)}m`;
+
+    drawCard();
+  }
+
+  function draw3DMusicBadge(c, x, y, r, symbol, bg, rotDeg) {
+    c.save();
+    c.translate(x, y);
+    c.rotate((rotDeg * Math.PI) / 180);
+    // sombra 3D
+    c.shadowColor = "rgba(24, 19, 38, 0.35)";
+    c.shadowBlur = 26;
+    c.shadowOffsetY = 14;
+    // base esférica
+    const g = c.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+    g.addColorStop(0, "#FFFFFF");
+    g.addColorStop(0.22, bg);
+    g.addColorStop(1, "#2A0854");
+    c.fillStyle = g;
+    c.beginPath();
+    c.arc(0, 0, r, 0, Math.PI * 2);
+    c.fill();
+    // brilho superior
+    c.shadowColor = "transparent";
+    c.fillStyle = "rgba(255,255,255,0.32)";
+    c.beginPath();
+    c.ellipse(-r * 0.25, -r * 0.35, r * 0.38, r * 0.2, -0.45, 0, Math.PI * 2);
+    c.fill();
+    // ícone
+    c.fillStyle = "#FFFFFF";
+    c.textAlign = "center";
+    c.textBaseline = "middle";
+    c.font = `700 ${Math.round(r * 0.95)}px 'Fredoka', sans-serif`;
+    c.fillText(symbol, 0, 4);
+    c.restore();
+  }
+
+  function drawCard() {
+    const canvas = document.getElementById("cardCanvas");
+    const c = canvas.getContext("2d");
+    const W = canvas.width, H = canvas.height;
+    const grad = c.createLinearGradient(0, 0, 0, H);
+    grad.addColorStop(0, "#26D2D8");
+    grad.addColorStop(0.56, "#26D2D8");
+    grad.addColorStop(0.56, "#9B00E8");
+    grad.addColorStop(1, "#6D00B8");
+    c.fillStyle = grad;
+    c.fillRect(0, 0, W, H);
+
+    // Elementos musicais 3D compondo a arte
+    draw3DMusicBadge(c, 130, 320, 62, "♪", "#FF4B8B", -14);
+    draw3DMusicBadge(c, 945, 310, 58, "♫", "#FFD426", 12);
+    draw3DMusicBadge(c, 118, 860, 52, "★", "#16D696", 10);
+    draw3DMusicBadge(c, 962, 855, 56, "♬", "#FF9A1F", -12);
+    draw3DMusicBadge(c, 150, 1745, 48, "♪", "#26D2D8", -8);
+    draw3DMusicBadge(c, 930, 1745, 48, "♫", "#FF4B8B", 8);
+
+    // Texto superior com sombras fortes para destaque
+    c.save();
+    c.textAlign = "center";
+    c.fillStyle = "#FFFFFF";
+    c.shadowColor = "rgba(24, 19, 38, 0.45)";
+    c.shadowBlur = 18;
+    c.shadowOffsetY = 8;
+    c.font = "700 42px 'Fredoka', sans-serif";
+    c.fillText("IGREJA BATISTA QUINZE DE NOVEMBRO", W / 2, 128);
+    c.shadowColor = "rgba(24, 19, 38, 0.52)";
+    c.shadowBlur = 24;
+    c.shadowOffsetY = 12;
+    c.font = "700 84px 'Fredoka', sans-serif";
+    c.fillText("RECAP 2026", W / 2, 226);
+    c.restore();
+
+    // Espaço ampliado para foto (círculo maior com moldura branca)
+    const cx = W / 2, cy = 605, r = 300;
+    c.save();
+    c.shadowColor = "rgba(24, 19, 38, 0.35)";
+    c.shadowBlur = 32;
+    c.shadowOffsetY = 14;
+    c.fillStyle = "#FFFFFF";
+    c.beginPath();
+    c.arc(cx, cy, r + 14, 0, Math.PI * 2);
+    c.fill();
+    c.restore();
+
+    c.save();
+    c.beginPath();
+    c.arc(cx, cy, r, 0, Math.PI * 2);
+    c.clip();
+    c.fillStyle = "#E6EAF0";
+    c.fillRect(cx - r, cy - r, r * 2, r * 2);
+    if (photoImg) {
+      const z = Number(document.getElementById("photoZoom").value) || 1;
+      const ratio = photoImg.width / photoImg.height;
+      let dw = r * 2 * z, dh = r * 2 * z;
+      if (ratio > 1) dw = dh * ratio; else dh = dw / ratio;
+      c.drawImage(photoImg, cx - dw / 2 + photoOffsetX, cy - dh / 2 + photoOffsetY, dw, dh);
+    } else {
+      c.fillStyle = "#7D7596";
+      c.textAlign = "center";
+      c.font = "800 34px 'Nunito', sans-serif";
+      c.fillText("Toque em Foto +", cx, cy - 10);
+      c.font = "700 26px 'Nunito', sans-serif";
+      c.fillText("e arraste para ajustar", cx, cy + 34);
+    }
+    c.restore();
+
+    // Card branco inferior
+    c.save();
+    c.shadowColor = "rgba(24, 19, 38, 0.3)";
+    c.shadowBlur = 34;
+    c.shadowOffsetY = 16;
+    c.fillStyle = "#FFFFFF";
+    c.beginPath();
+    c.roundRect(90, 965, W - 180, 680, 52);
+    c.fill();
+    c.restore();
+
+    c.fillStyle = "#181326";
+    c.textAlign = "center";
+    c.font = "700 82px 'Fredoka', sans-serif";
+    c.fillText(selected.name, W / 2, 1085);
+    c.fillStyle = "#9B00E8";
+    c.font = "900 44px 'Nunito', sans-serif";
+    c.fillText(`${selected.total} escalas em 2026`, W / 2, 1170);
+    c.fillStyle = "#5C5573";
+    c.font = "800 36px 'Nunito', sans-serif";
+    c.fillText(selected.role, W / 2, 1255);
+    c.fillStyle = "#181326";
+    c.font = "900 44px 'Nunito', sans-serif";
+    c.fillText(`Música: ${selected.topSong}`, W / 2, 1405);
+    c.fillStyle = "#9B00E8";
+    c.beginPath();
+    c.roundRect(160, 1485, W - 320, 112, 56);
+    c.fill();
+    c.fillStyle = "#FFD426";
+    c.font = "700 46px 'Fredoka', sans-serif";
+    c.fillText("MINISTÉRIO DE LOUVOR", W / 2, 1558);
+  }
+
+  function renderProgress() {
+    document.getElementById("progressRow").innerHTML = Array.from({ length: 7 }, (_, i) =>
+      `<div class="progress-bar ${i < currentScreen ? "done" : i === currentScreen ? "active" : ""}"></div>`
+    ).join("");
+  }
+
+  function goTo(idx) {
+    currentScreen = Math.max(0, Math.min(6, idx));
+    document.querySelectorAll(".screen").forEach((el, i) => el.classList.toggle("active", i === currentScreen));
+    document.getElementById("stepIndicator").textContent = `${currentScreen + 1} / 7`;
+    const prev = document.getElementById("prevBtn");
+    prev.disabled = currentScreen === 0;
+    prev.style.opacity = currentScreen === 0 ? "0.45" : "1";
+    const next = document.getElementById("nextBtn");
+    next.textContent = currentScreen === 6 ? "Rever ↺" : "Avançar →";
+    renderProgress();
+    document.querySelectorAll(".screen.active .bar-fill, .screen.active .m-bar, .screen.active .top10-row").forEach(el => {
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    });
+  }
+
+  const frame = document.getElementById("storyFrame");
+  const layer = document.getElementById("hero3dLayer");
+  frame.addEventListener("pointermove", e => {
+    const rect = frame.getBoundingClientRect();
+    const nx = (e.clientX - rect.left) / rect.width - 0.5;
+    const ny = (e.clientY - rect.top) / rect.height - 0.5;
+    if (layer && currentScreen === 0) {
+      layer.style.transform = `translate3d(${nx * -18}px, ${ny * -14}px, 0)`;
+    }
+    const showcase = document.getElementById("songShowcase");
+    if (showcase && currentScreen === 3) {
+      showcase.style.transform = `rotateY(${nx * 20}deg) rotateX(${ny * -20}deg)`;
+    }
+  });
+  frame.addEventListener("pointerleave", () => {
+    if (layer) layer.style.transform = "translate3d(0,0,0)";
+    const showcase = document.getElementById("songShowcase");
+    if (showcase) showcase.style.transform = "rotateY(0deg) rotateX(0deg)";
+  });
+
+  document.getElementById("openBtn").addEventListener("click", () => {
+    try {
+      const blob = new Blob([document.documentElement.outerHTML], { type: "text/html;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const win = window.open(url, "_blank", "noopener,noreferrer");
+      if (!win) {
+        goTo(1);
+        showToast("Modo em tela cheia bloqueado — abrindo Integrantes");
+      }
+      setTimeout(() => URL.revokeObjectURL(url), 15000);
+    } catch (e) {
+      goTo(1);
+      showToast("Abrindo Integrantes");
+    }
+  });
+  document.querySelectorAll("[data-jump]").forEach(btn => btn.addEventListener("click", () => goTo(Number(btn.dataset.jump))));
+  document.getElementById("prevBtn").addEventListener("click", () => goTo(currentScreen - 1));
+  document.querySelectorAll("button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      btn.classList.remove("btn-clicked");
+      void btn.offsetWidth;
+      btn.classList.add("btn-clicked");
+    });
+  });
+  document.getElementById("nextBtn").addEventListener("click", () => goTo(currentScreen === 6 ? 0 : currentScreen + 1));
+
+  document.getElementById("openCardBtn").addEventListener("click", () => { drawCard(); document.getElementById("cardModal").classList.add("open"); });
+  document.getElementById("closeCardBtn").addEventListener("click", () => document.getElementById("cardModal").classList.remove("open"));
+  document.getElementById("photoFile").addEventListener("change", e => {
+    const f = e.target.files && e.target.files[0];
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => { const img = new Image(); img.onload = () => { photoImg = img; drawCard(); }; img.src = ev.target.result; };
+    r.readAsDataURL(f);
+  });
+  document.getElementById("photoZoom").addEventListener("input", drawCard);
+  document.getElementById("resetPhotoBtn").addEventListener("click", () => {
+    photoOffsetX = 0;
+    photoOffsetY = 0;
+    document.getElementById("photoZoom").value = "1";
+    drawCard();
+  });
+  const cardCanvasEl = document.getElementById("cardCanvas");
+  cardCanvasEl.addEventListener("pointerdown", e => {
+    if (!photoImg) return;
+    isDraggingPhoto = true;
+    cardCanvasEl.style.cursor = "grabbing";
+    const rect = cardCanvasEl.getBoundingClientRect();
+    const scaleX = cardCanvasEl.width / rect.width;
+    const scaleY = cardCanvasEl.height / rect.height;
+    dragStartX = e.clientX * scaleX - photoOffsetX;
+    dragStartY = e.clientY * scaleY - photoOffsetY;
+    cardCanvasEl.setPointerCapture(e.pointerId);
+  });
+  cardCanvasEl.addEventListener("pointermove", e => {
+    if (!isDraggingPhoto || !photoImg) return;
+    const rect = cardCanvasEl.getBoundingClientRect();
+    const scaleX = cardCanvasEl.width / rect.width;
+    const scaleY = cardCanvasEl.height / rect.height;
+    photoOffsetX = e.clientX * scaleX - dragStartX;
+    photoOffsetY = e.clientY * scaleY - dragStartY;
+    drawCard();
+  });
+  const stopDrag = () => { isDraggingPhoto = false; cardCanvasEl.style.cursor = "grab"; };
+  cardCanvasEl.addEventListener("pointerup", stopDrag);
+  cardCanvasEl.addEventListener("pointercancel", stopDrag);
+  cardCanvasEl.addEventListener("pointerleave", stopDrag);
+  document.getElementById("downloadPngBtn").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.download = `recap-2026-${selected.name.toLowerCase().replace(/\s+/g, "-")}.png`;
+    a.href = document.getElementById("cardCanvas").toDataURL("image/png");
+    a.click();
+  });
+
+  renderMembers();
+  renderTop10();
+  renderMonthTop3();
+  renderMemberScreens();
+  goTo(0);
+})();
+</script>
+</body>
+</html>
