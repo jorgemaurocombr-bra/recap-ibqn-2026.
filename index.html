@@ -761,7 +761,7 @@
       </div>
       <div class="poll-card">
         <div class="grid-2x2">
-          <button class="poll-option primary" data-jump="1" type="button"><span>Integrantes</span><span>16</span></button>
+          <button class="poll-option primary" data-jump="1" type="button"><span>Integrantes</span><span>17</span></button>
           <button class="poll-option" data-jump="4" type="button"><span>Top 10</span><span>2026</span></button>
           <button class="poll-option" data-jump="5" type="button"><span>Top 3 / Mês</span><span>12M</span></button>
           <button class="poll-option" data-jump="6" type="button"><span>Card 9:16</span><span>PNG</span></button>
@@ -773,10 +773,10 @@
     <section class="screen" data-screen="1">
       <div class="screen-heading">
         <h2>Quem é você na escala?</h2>
-        <p>IBQN • 52 domingos • 16 integrantes</p>
+        <p>IBQN • 52 domingos • 17 integrantes</p>
       </div>
       <div class="poll-card" style="flex:1; overflow-y:auto;">
-        <div class="section-label">Vocal (11)</div>
+        <div class="section-label">Vocal (12)</div>
         <div class="member-grid" id="vocalGrid"></div>
         <div class="section-label">Instrumental (6)</div>
         <div class="member-grid" id="instGrid"></div>
@@ -797,7 +797,7 @@
       <div class="poll-card">
         <div class="bar-meta"><span>Você</span><span id="s3MeLabel">0 escalas</span></div>
         <div class="bar-track"><div class="bar-fill" id="s3BarMe" style="width:0%"></div></div>
-        <div class="bar-meta"><span>Média da equipe</span><span>28,0 escalas</span></div>
+        <div class="bar-meta"><span>Média da equipe</span><span>27,9 escalas</span></div>
         <div class="bar-track"><div class="bar-fill avg" id="s3BarAvg" style="width:0%"></div></div>
         <p id="s3Note" style="font-size:12px; font-weight:800; color:var(--purple-deep); text-align:center;"></p>
       </div>
@@ -875,7 +875,7 @@
   <!-- Navegação -->
   <nav class="bottom-nav">
     <button class="nav-btn" id="prevBtn" type="button">← Voltar</button>
-    <div class="nav-step" id="stepIndicator">1 / 8</div>
+    <div class="nav-step" id="stepIndicator">1 / 7</div>
     <button class="nav-btn next" id="nextBtn" type="button">Avançar →</button>
   </nav>
 </div>
@@ -914,10 +914,521 @@
 
   const MONTHS = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
   const MONTH_NAMES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-  const TOTAL_ESCALAS = 448;
-  const TEAM_AVG = TOTAL_ESCALAS / 16;
+  const TOTAL_ESCALAS = 475;
+  const TEAM_AVG = TOTAL_ESCALAS / 17;
 
-  const MEMBERS = [{"name": "Carlos", "group": "Instrumental", "role": "Guitarra, Vocal (9x)", "total": 51, "ceias": 18, "peak": "Março (5)", "partner": "Luis (51)", "monthly": [5, 4, 5, 5, 5, 5, 5, 4, 5, 4, 4, 0], "topSong": "Bondade de Deus", "count": 6, "others": ["Tu És + Águas Purificadoras", "Santo Pra Sempre", "Eu Me Rendo"], "noteDez": "Sem escalas em Dez/26 (confirmado)"}, {"name": "Luis", "group": "Instrumental", "role": "Sax", "total": 51, "ceias": 8, "peak": "Março (5)", "partner": "Carlos (51)", "monthly": [4, 4, 5, 4, 4, 4, 4, 4, 4, 4, 4, 3], "topSong": "Tu És + Águas Purificadoras", "count": 6, "others": ["Santo Pra Sempre", "Bondade de Deus", "Lugar Seguro"]}, {"name": "Alberto", "group": "Instrumental", "role": "Baixo", "total": 50, "ceias": 18, "peak": "Março (5)", "partner": "Carlos (50)", "monthly": [4, 4, 5, 4, 4, 4, 4, 4, 3, 4, 4, 3], "topSong": "Bondade de Deus", "count": 6, "others": ["Eu Me Rendo", "Escape", "Graças Dou"]}, {"name": "Jorge Mauro", "group": "Instrumental", "role": "Bateria, Teclado", "total": 49, "ceias": 8, "peak": "Março (5)", "partner": "Alberto (49)", "monthly": [4, 4, 5, 4, 4, 4, 4, 4, 2, 4, 4, 3], "topSong": "Santo Pra Sempre", "count": 6, "others": ["Bondade de Deus", "Tu És + Águas Purificadoras", "O Que Sua Glória Fez Comigo"]}, {"name": "Júlio Cesar", "group": "Instrumental", "role": "Bateria", "total": 38, "ceias": 5, "peak": "Março (5)", "partner": "Alberto (38)", "monthly": [3, 3, 5, 3, 3, 3, 3, 3, 1, 3, 3, 1], "topSong": "Eu Me Rendo", "count": 5, "others": ["Escape", "Graças Dou", "Jeová Jireh"]}, {"name": "Vilma", "group": "Vocal", "role": "Vocal", "total": 29, "ceias": 5, "peak": "Abril (4)", "partner": "Carlos (29)", "monthly": [2, 2, 3, 4, 2, 2, 2, 2, 2, 2, 2, 1], "topSong": "Lugar Seguro", "count": 5, "others": ["Bondade de Deus", "Santo Pra Sempre", "Quem É Esse"]}, {"name": "Raquel", "group": "Vocal", "role": "Vocal", "total": 25, "ceias": 3, "peak": "Março (4)", "partner": "Alberto (25)", "monthly": [2, 2, 4, 2, 2, 2, 2, 2, 2, 2, 1, 1], "topSong": "Tu És + Águas Purificadoras", "count": 4, "others": ["Graças Dou", "Bendito Serei", "Ousado Amor"]}, {"name": "Júlia", "group": "Vocal", "role": "Vocal", "total": 24, "ceias": 4, "peak": "Abril (3)", "partner": "Carlos (24)", "monthly": [2, 2, 2, 3, 2, 2, 2, 2, 2, 2, 2, 1], "topSong": "O Que Sua Glória Fez Comigo", "count": 4, "others": ["Santo Pra Sempre", "Eu Me Rendo", "A Ele a Glória"]}, {"name": "Naldo", "group": "Vocal", "role": "Vocal", "total": 23, "ceias": 4, "peak": "Fevereiro (3)", "partner": "Jorge Mauro (23)", "monthly": [2, 3, 2, 2, 2, 2, 2, 2, 0, 2, 2, 2], "topSong": "Eu Te Louvarei Meu Bom Jesus", "count": 4, "others": ["Escape", "Jeová Jireh", "Estamos de Pé"]}, {"name": "Ana Clara", "group": "Vocal", "role": "Vocal", "total": 21, "ceias": 4, "peak": "Setembro (4)", "partner": "Carlos (21)", "monthly": [1, 1, 2, 2, 2, 2, 2, 2, 4, 2, 0, 0], "topSong": "Tu És + Águas Purificadoras", "count": 4, "others": ["Bondade de Deus", "Lugar Seguro", "Quem É Esse"]}, {"name": "Daniel", "group": "Vocal", "role": "Vocal", "total": 20, "ceias": 6, "peak": "Julho (3)", "partner": "Jorge Mauro (20)", "monthly": [1, 1, 2, 2, 1, 2, 3, 2, 1, 2, 2, 2], "topSong": "Graças Dou", "count": 3, "others": ["Vem Me Buscar", "Gratidão", "Bondade de Deus"]}, {"name": "Sara", "group": "Vocal", "role": "Vocal", "total": 18, "ceias": 4, "peak": "Fevereiro (2)", "partner": "Jorge Mauro (18)", "monthly": [1, 2, 2, 1, 2, 2, 1, 2, 1, 1, 2, 3], "topSong": "Santo Pra Sempre", "count": 3, "others": ["A Ele a Glória", "Bendito Serei", "Ousado Amor"]}, {"name": "Ana Carolina", "group": "Vocal", "role": "Vocal", "total": 17, "ceias": 3, "peak": "Fevereiro (2)", "partner": "Jorge Mauro (17)", "monthly": [1, 2, 2, 1, 1, 2, 2, 2, 0, 1, 2, 3], "topSong": "Tu És + Águas Purificadoras", "count": 3, "others": ["Lugar Seguro", "Eu Me Rendo", "Gratidão"]}, {"name": "Gisele", "group": "Vocal", "role": "Vocal", "total": 15, "ceias": 4, "peak": "Maio (3)", "partner": "Alberto (15)", "monthly": [1, 1, 1, 1, 3, 1, 2, 1, 0, 2, 1, 2], "topSong": "Jeová Jireh", "count": 3, "others": ["Santo Pra Sempre", "Escape", "Quem É Esse"]}, {"name": "Cláudio", "group": "Instrumental", "role": "Bateria", "total": 11, "ceias": 3, "peak": "Abril (2)", "partner": "Carlos (11)", "monthly": [1, 0, 1, 2, 1, 1, 1, 1, 1, 0, 1, 2], "topSong": "Estamos de Pé", "count": 2, "others": ["Bondade de Deus", "Eu Me Rendo", "Graças Dou"]}, {"name": "Adriana", "group": "Vocal", "role": "Vocal", "total": 6, "ceias": 2, "peak": "Julho (2)", "partner": "Alberto (6)", "monthly": [0, 0, 1, 0, 1, 0, 2, 1, 0, 1, 0, 0], "topSong": "Lugar Seguro", "count": 2, "others": ["Vem Me Buscar", "Bendito Serei", "Santo Pra Sempre"]}];
+  const MEMBERS = [
+  {
+    "name": "Luis",
+    "group": "Instrumental",
+    "role": "Sax",
+    "total": 54,
+    "ceias": 8,
+    "peak": "Dezembro (6)",
+    "partner": "Carlos (51)",
+    "monthly": [
+      4,
+      4,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4,
+      6
+    ],
+    "topSong": "Tu És + Águas Purificadoras",
+    "count": 6,
+    "others": [
+      "Santo Pra Sempre",
+      "Bondade de Deus",
+      "Lugar Seguro"
+    ]
+  },
+  {
+    "name": "Alberto",
+    "group": "Instrumental",
+    "role": "Baixo",
+    "total": 53,
+    "ceias": 18,
+    "peak": "Dezembro (6)",
+    "partner": "Carlos (50)",
+    "monthly": [
+      4,
+      4,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      3,
+      4,
+      4,
+      6
+    ],
+    "topSong": "Bondade de Deus",
+    "count": 6,
+    "others": [
+      "Eu Me Rendo",
+      "Escape",
+      "Graças Dou"
+    ]
+  },
+  {
+    "name": "Jorge Mauro",
+    "group": "Instrumental",
+    "role": "Bateria, Teclado",
+    "total": 52,
+    "ceias": 8,
+    "peak": "Dezembro (6)",
+    "partner": "Alberto (49)",
+    "monthly": [
+      4,
+      4,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      2,
+      4,
+      4,
+      6
+    ],
+    "topSong": "Santo Pra Sempre",
+    "count": 6,
+    "others": [
+      "Bondade de Deus",
+      "Tu És + Águas Purificadoras",
+      "O Que Sua Glória Fez Comigo"
+    ]
+  },
+  {
+    "name": "Carlos",
+    "group": "Instrumental",
+    "role": "Guitarra, Vocal (9x)",
+    "total": 51,
+    "ceias": 18,
+    "peak": "Janeiro (5)",
+    "partner": "Luis (51)",
+    "monthly": [
+      5,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      4,
+      5,
+      4,
+      4,
+      0
+    ],
+    "topSong": "Bondade de Deus",
+    "count": 6,
+    "others": [
+      "Tu És + Águas Purificadoras",
+      "Santo Pra Sempre",
+      "Eu Me Rendo"
+    ],
+    "noteDez": "Sem escalas em Dez/26 (Guitarra indisponível nas imagens de Dez/26)"
+  },
+  {
+    "name": "Júlio Cesar",
+    "group": "Instrumental",
+    "role": "Bateria",
+    "total": 39,
+    "ceias": 5,
+    "peak": "Março (5)",
+    "partner": "Alberto (38)",
+    "monthly": [
+      3,
+      3,
+      5,
+      3,
+      3,
+      3,
+      3,
+      3,
+      1,
+      3,
+      3,
+      2
+    ],
+    "topSong": "Eu Me Rendo",
+    "count": 5,
+    "others": [
+      "Escape",
+      "Graças Dou",
+      "Jeová Jireh"
+    ]
+  },
+  {
+    "name": "Vilma",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 30,
+    "ceias": 5,
+    "peak": "Abril (4)",
+    "partner": "Carlos (29)",
+    "monthly": [
+      2,
+      2,
+      3,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "topSong": "Lugar Seguro",
+    "count": 5,
+    "others": [
+      "Bondade de Deus",
+      "Santo Pra Sempre",
+      "Quem É Esse"
+    ]
+  },
+  {
+    "name": "Raquel",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 26,
+    "ceias": 3,
+    "peak": "Março (4)",
+    "partner": "Alberto (25)",
+    "monthly": [
+      2,
+      2,
+      4,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      1,
+      2
+    ],
+    "topSong": "Tu És + Águas Purificadoras",
+    "count": 4,
+    "others": [
+      "Graças Dou",
+      "Bendito Serei",
+      "Ousado Amor"
+    ]
+  },
+  {
+    "name": "Júlia",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 25,
+    "ceias": 4,
+    "peak": "Abril (3)",
+    "partner": "Carlos (24)",
+    "monthly": [
+      2,
+      2,
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    "topSong": "O Que Sua Glória Fez Comigo",
+    "count": 4,
+    "others": [
+      "Santo Pra Sempre",
+      "Eu Me Rendo",
+      "A Ele a Glória"
+    ]
+  },
+  {
+    "name": "Naldo",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 25,
+    "ceias": 4,
+    "peak": "Dezembro (4)",
+    "partner": "Jorge Mauro (23)",
+    "monthly": [
+      2,
+      3,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      0,
+      2,
+      2,
+      4
+    ],
+    "topSong": "Eu Te Louvarei Meu Bom Jesus",
+    "count": 4,
+    "others": [
+      "Escape",
+      "Jeová Jireh",
+      "Estamos de Pé"
+    ]
+  },
+  {
+    "name": "Daniel",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 22,
+    "ceias": 6,
+    "peak": "Dezembro (4)",
+    "partner": "Jorge Mauro (20)",
+    "monthly": [
+      1,
+      1,
+      2,
+      2,
+      1,
+      2,
+      3,
+      2,
+      1,
+      2,
+      2,
+      4
+    ],
+    "topSong": "Graças Dou",
+    "count": 3,
+    "others": [
+      "Vem Me Buscar",
+      "Gratidão",
+      "Bondade de Deus"
+    ]
+  },
+  {
+    "name": "Ana Clara",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 21,
+    "ceias": 4,
+    "peak": "Setembro (4)",
+    "partner": "Carlos (21)",
+    "monthly": [
+      1,
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      2,
+      0,
+      0
+    ],
+    "topSong": "Tu És + Águas Purificadoras",
+    "count": 4,
+    "others": [
+      "Bondade de Deus",
+      "Lugar Seguro",
+      "Quem É Esse"
+    ]
+  },
+  {
+    "name": "Sara",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 21,
+    "ceias": 4,
+    "peak": "Dezembro (6)",
+    "partner": "Jorge Mauro (18)",
+    "monthly": [
+      1,
+      2,
+      2,
+      1,
+      2,
+      2,
+      1,
+      2,
+      1,
+      1,
+      2,
+      6
+    ],
+    "topSong": "Santo Pra Sempre",
+    "count": 3,
+    "others": [
+      "A Ele a Glória",
+      "Bendito Serei",
+      "Ousado Amor"
+    ]
+  },
+  {
+    "name": "Ana Carolina",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 20,
+    "ceias": 3,
+    "peak": "Dezembro (6)",
+    "partner": "Jorge Mauro (17)",
+    "monthly": [
+      1,
+      2,
+      2,
+      1,
+      1,
+      2,
+      2,
+      2,
+      0,
+      1,
+      2,
+      6
+    ],
+    "topSong": "Tu És + Águas Purificadoras",
+    "count": 3,
+    "others": [
+      "Lugar Seguro",
+      "Eu Me Rendo",
+      "Gratidão"
+    ]
+  },
+  {
+    "name": "Gisele",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 15,
+    "ceias": 4,
+    "peak": "Maio (3)",
+    "partner": "Alberto (15)",
+    "monthly": [
+      1,
+      1,
+      1,
+      1,
+      3,
+      1,
+      2,
+      1,
+      0,
+      2,
+      1,
+      2
+    ],
+    "topSong": "Jeová Jireh",
+    "count": 3,
+    "others": [
+      "Santo Pra Sempre",
+      "Escape",
+      "Quem É Esse"
+    ]
+  },
+  {
+    "name": "Cláudio",
+    "group": "Instrumental",
+    "role": "Bateria",
+    "total": 13,
+    "ceias": 3,
+    "peak": "Dezembro (4)",
+    "partner": "Carlos (11)",
+    "monthly": [
+      1,
+      0,
+      1,
+      2,
+      1,
+      1,
+      1,
+      1,
+      1,
+      0,
+      1,
+      4
+    ],
+    "topSong": "Estamos de Pé",
+    "count": 2,
+    "others": [
+      "Bondade de Deus",
+      "Eu Me Rendo",
+      "Graças Dou"
+    ]
+  },
+  {
+    "name": "Adriana",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 6,
+    "ceias": 2,
+    "peak": "Julho (2)",
+    "partner": "Alberto (6)",
+    "monthly": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      2,
+      1,
+      0,
+      1,
+      0,
+      0
+    ],
+    "topSong": "Lugar Seguro",
+    "count": 2,
+    "others": [
+      "Vem Me Buscar",
+      "Bendito Serei",
+      "Santo Pra Sempre"
+    ]
+  },
+  {
+    "name": "Mayra",
+    "group": "Vocal",
+    "role": "Vocal",
+    "total": 2,
+    "ceias": 0,
+    "peak": "Novembro (2)",
+    "partner": "Vilma (2)",
+    "monthly": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0
+    ],
+    "topSong": "Santo Pra Sempre",
+    "count": 2,
+    "others": [
+      "Bondade de Deus",
+      "Eu Me Rendo"
+    ]
+  }
+];
 
   const TOP_10 = [{"title": "Tu És + Águas Purificadoras", "count": 14}, {"title": "Santo Pra Sempre", "count": 12}, {"title": "Escape", "count": 11}, {"title": "Eu Me Rendo", "count": 11}, {"title": "Graças Dou", "count": 10}, {"title": "Lugar Seguro", "count": 10}, {"title": "Ora Vem (Maranata)", "count": 10}, {"title": "Bondade de Deus", "count": 9}, {"title": "Jeová Jireh", "count": 9}, {"title": "Vem Me Buscar", "count": 9}];
 
